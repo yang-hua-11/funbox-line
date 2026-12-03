@@ -241,8 +241,10 @@ def main():
         problems.append("抽選門市數為 0")
     if total_items == 0:
         problems.append("抽選項目數為 0")
+    # 官方帳號只用來在網頁上附加「＋好友」連結，抽選本身不需要。
+    # 來源網頁若沒有加好友區塊（例如新版頁面已移除），只警告、不中止。
     if len(accounts) == 0:
-        problems.append("官方帳號數為 0")
+        safe_print("[WARN] 來源頁面沒有官方帳號（加好友）資料，網頁清單將不顯示「＋好友」按鈕。")
     if problems:
         safe_print("")
         safe_print("[ERROR] 抓取結果異常：" + "、".join(problems))
